@@ -38,11 +38,12 @@ jobs:
           "$SDKMANAGER" --sdk_root="$SDK_ROOT" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Create Gradle wrapper
-        run: gradle wrapper --gradle-version 8.7 --distribution-type bin
-        chmod +x ./gradlew
+        run: |
+          gradle wrapper --gradle-version 8.7 --distribution-type bin --stacktrace
+          chmod +x ./gradlew
 
       - name: Build Debug APK
-        run: ./gradlew assembleDebug --no-daemon
+        run: ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
